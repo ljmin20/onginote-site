@@ -201,6 +201,7 @@ label.f>input,label.f>select,label.f>textarea{display:block;margin-top:4px;color
 
 /* 피검사 표 */
 .table-wrap{overflow:auto;border:1px solid var(--border);border-radius:12px;background:var(--surface);max-height:72vh}
+@media (pointer:fine){.table-wrap{cursor:grab}.table-wrap.dragging{cursor:grabbing;user-select:none}}
 table{width:100%;border-collapse:separate;border-spacing:0}
 table.lab th,table.lab td{padding:9px 10px;border-bottom:1px solid var(--border);white-space:nowrap;text-align:right}
 table.lab thead th{position:sticky;top:0;background:var(--surface);z-index:2;font-size:12px;color:var(--muted);font-weight:600}
@@ -854,7 +855,7 @@ input,select,textarea{border-radius:10px}
 .today-pet{cursor:pointer}
 .today-pet .kv{margin-top:12px}
 .wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
-.bnav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:space-around;background:var(--surface-2);padding:8px 8px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--border)}
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:center;background:var(--surface-2);padding:8px 8px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--border)}
 .bnav:empty{display:none}
 .bnav button{flex:1;max-width:120px;display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;color:var(--muted);font-size:12px;font-weight:600;cursor:pointer;padding:0}
 .bnav .bi{width:60px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center}
@@ -953,7 +954,9 @@ table.rv button.x{padding:4px 2px}
 /* 로그인: Google 로 계속하기 */
 .login-box .auth-or{display:flex;align-items:center;gap:10px;margin:18px 0 4px;color:var(--muted);font-size:13px}
 .login-box .auth-or::before,.login-box .auth-or::after{content:"";flex:1;height:1px;background:var(--border)}
-.login-box .auth-google{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;margin-top:10px;font-size:15px;background:#fff;border:1px solid var(--border);color:#1f1f1f}
+.login-box .auth-google{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;margin-top:10px;font-size:15px;background:#fff;border:1px solid #747775;color:#1f1f1f}
+.login-box .auth-kakao{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;margin-top:10px;font-size:15px;background:#FEE500;border:0;color:rgba(0,0,0,.85)}
+.login-box .auth-link{display:block;margin:6px auto 0;padding:8px 2px;background:none;border:0;font-size:13px;color:var(--muted);text-decoration:underline;cursor:pointer}
 /* 테스터 현황 (운영자) */
 .adm-wrap{overflow-x:auto;margin:8px 0}
 .adm{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}
@@ -1129,3 +1132,10 @@ body{word-break:keep-all;overflow-wrap:break-word}
 .sug{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.sug[hidden]{display:none}
 .sug-chip{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sug-chip:active{background:var(--surface-2)}
+.ai-soon .pill{margin-left:4px;font-size:11px;padding:1px 6px}
+.avatar.person{background:var(--surface-2);color:var(--muted);font-weight:700;font-size:15px;border:1px solid var(--border)}
+.avatar.person.lg{font-size:26px}
+.mem-list{margin:10px 0 4px}
+.mem-h{display:block;font-size:13px;margin-bottom:4px}
+.mem{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:14px}
+.mem .pill{font-size:11px}
