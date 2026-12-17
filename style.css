@@ -1,13 +1,14 @@
 /* 온기노트 랜딩 — 색·글꼴·모서리는 docs/brand/design-system.md, tokens.json 기준 */
 @font-face{font-family:"Paperlogy";src:url("fonts/Paperlogy-7Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Paperlogy";src:url("fonts/Paperlogy-6SemiBold.woff2") format("woff2");font-weight:400 600;font-display:swap}
 
 :root{
   --surface:#FBF8F6; --raised:#FFFFFF; --sunken:#F3EEEA; --line:#EEE7E2;
   --ink:#211C19; --ink-muted:#716761;
   --peach:#FF7A59; --peach-strong:#BF4A24; --peach-soft:#FFEDE5; --blush:#FFD6C4;
   --r-sm:10px; --r-md:20px; --r-pill:999px;
-  --display:"Paperlogy","Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-  --body:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --display:"Paperlogy",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --body:"Paperlogy",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
