@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>계정 확인 · 온기노트</title>
+<link rel="stylesheet" href="styles.css?v=64">
+<style>
+.doc{max-width:420px;margin:0 auto;padding:56px 20px;font-size:16px;line-height:1.7;text-align:center}
+.doc h1{font-size:24px;margin:0 0 10px}
+.doc form{text-align:left;margin-top:18px}
+.doc .err{color:var(--bad,#c0392b);min-height:1.5em}
+</style>
+</head>
+<body>
+<!-- Supabase 가입 확인·비밀번호 재설정 메일의 링크가 열리는 곳 (https://onginote.kr/auth.html, 예전 빌드는 카페24 /petcare-app/auth.html). 앱 안에는 들어가지 않음 -->
+<main class="doc">
+  <div style="font-size:44px">🐾</div>
+  <h1 id="t">확인하는 중…</h1>
+  <p id="m" class="muted"></p>
+  <a id="app" class="btn primary" style="width:100%;margin-top:14px" hidden>온기노트 앱에서 열기</a>
+  <form id="f" hidden>
+    <label class="f">새 비밀번호<input type="password" id="pw" minlength="8" autocomplete="new-password" required></label>
+    <p class="hint" style="margin:4px 0 0">8자 이상</p>
+    <button class="btn primary" style="width:100%;margin-top:14px">비밀번호 바꾸기</button>
+    <p class="err" id="e"></p>
+  </form>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<script src="supabase.config.js"></script>
+<script>
+const h = new URLSearchParams(location.hash.slice(1)), $ = id => document.getElementById(id);
+const say = (t, m) => { $('t').textContent = t; $('m').textContent = m; };
+const BACK = '앱으로 돌아가 로그인해 주세요.';
+// 안드로이드: 메일 링크의 토큰을 앱(kr.co.pawscamp.petcare://auth)으로 넘겨 바로 로그인. 앱이 없으면 이 화면 그대로(noapp)
+const toApp = /Android/i.test(navigator.userAgent) && !h.get('noapp') && (h.get('access_token') || h.get('error'))
+  ? 'intent://auth?' + h.toString() + '#Intent;scheme=kr.co.pawscamp.petcare;package=kr.co.pawscamp.petcare;S.browser_fallback_url='
+    + encodeURIComponent(location.origin + location.pathname + '#' + h.toString() + '&noapp=1') + ';end' : '';
+if (toApp) { $('app').href = toApp; $('app').hidden = false; setTimeout(() => { location.href = toApp; }, 300); }
+if (h.get('error')) {
+  say('링크를 쓸 수 없어요', /expired|invalid/i.test(h.get('error_code') + h.get('error_description'))
+    ? '링크가 만료됐거나 이미 한 번 눌린 링크예요. 앱에서 그 이메일로 로그인을 시도하면 확인 메일을 새로 보내 드려요.'
+    : (h.get('error_description') || '') + ' 앱에서 다시 시도해 주세요.');
+} else if (h.get('type') === 'recovery') {
+  const c = window.SUPABASE_CONFIG;
+  if (!c || !window.supabase) say('잠시 후 다시 열어 주세요', '연결 설정을 불러오지 못했어요.');
+  else {
+    const sb = window.supabase.createClient(c.url, c.anonKey, { auth: { persistSession: false, detectSessionInUrl: false } });
+    say('새 비밀번호 정하기', toApp ? '앱에서 바꾸거나, 여기서 바로 정해도 돼요.' : ''); $('f').hidden = false; if (!toApp) $('pw').focus();
+    $('f').onsubmit = async e => {
+      e.preventDefault(); $('e').textContent = '';
+      const s = await sb.auth.setSession({ access_token: h.get('access_token'), refresh_token: h.get('refresh_token') });   // 메일 링크의 토큰으로 로그인
+      if (s.error) { $('e').textContent = '링크가 만료됐어요. 앱에서 비밀번호 찾기를 다시 해 주세요.'; return; }
+      const { error } = await sb.auth.updateUser({ password: $('pw').value });
+      if (error) { $('e').textContent = error.message; return; }
+      await sb.auth.signOut();
+      $('f').hidden = true; say('비밀번호를 바꿨어요', '앱으로 돌아가 새 비밀번호로 로그인해 주세요.');
+    };
+  }
+} else if (h.get('access_token')) {
+  say('가입 확인이 끝났어요', toApp ? '앱이 열리지 않으면 아래 버튼을 눌러 주세요.' : BACK);
+} else {
+  say('온기노트 계정 확인 페이지', '가입 확인이나 비밀번호 재설정 메일의 링크로 들어오는 곳이에요. ' + BACK);
+}
+history.replaceState(null, '', location.pathname);   // 주소창에 토큰을 남기지 않음
+</script>
+</body>
+</html>
