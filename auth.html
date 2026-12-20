@@ -48,7 +48,7 @@ if (h.get('error')) {
       const s = await sb.auth.setSession({ access_token: h.get('access_token'), refresh_token: h.get('refresh_token') });   // 메일 링크의 토큰으로 로그인
       if (s.error) { $('e').textContent = '링크가 만료됐어요. 앱에서 비밀번호 찾기를 다시 해 주세요.'; return; }
       const { error } = await sb.auth.updateUser({ password: $('pw').value });
-      if (error) { $('e').textContent = error.message; return; }
+      if (error) { $('e').textContent = /known to be weak/i.test(error.message) ? '너무 흔하거나 다른 곳에서 유출된 적이 있는 비밀번호예요. 다른 비밀번호로 정해 주세요.' : error.message; return; }
       await sb.auth.signOut();
       $('f').hidden = true; say('비밀번호를 바꿨어요', '앱으로 돌아가 새 비밀번호로 로그인해 주세요.');
     };
